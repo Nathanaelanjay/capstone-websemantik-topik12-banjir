@@ -1,0 +1,64 @@
+# Rancangan aturan inferensi (SWRL) — Topik 12 Mitigasi Risiko Banjir & Rute Evakuasi
+# Status: RANCANGAN Tahap 1 (BAB II 2.4). Diimplementasikan & diuji pada Tahap 4.
+# Prefix: ex: = http://example.org/floodrisk#  swrlb: = http://www.w3.org/2003/11/swrlb#
+
+# R1 — Klasifikasi status siaga dari angka TMA (bukan dari teks berita)
+R1a: ex:PengukuranTMA(?m) ^ ex:tmaDiukurDi(?m,?p) ^ ex:nilaiTMA_cm(?m,?v) ^ ex:batasSiaga1_cm(?p,?b1)
+     ^ swrlb:greaterThan(?v,?b1)
+     -> ex:menunjukkanStatusSiaga(?m, ex:Siaga1)
+R1b: ex:PengukuranTMA(?m) ^ ex:tmaDiukurDi(?m,?p) ^ ex:nilaiTMA_cm(?m,?v) ^ ex:batasSiaga2_cm(?p,?b2) ^ ex:batasSiaga1_cm(?p,?b1)
+     ^ swrlb:greaterThan(?v,?b2) ^ swrlb:lessThanOrEqual(?v,?b1)
+     -> ex:menunjukkanStatusSiaga(?m, ex:Siaga2)
+R1c: ex:PengukuranTMA(?m) ^ ex:tmaDiukurDi(?m,?p) ^ ex:nilaiTMA_cm(?m,?v) ^ ex:batasSiaga3_cm(?p,?b3) ^ ex:batasSiaga2_cm(?p,?b2)
+     ^ swrlb:greaterThan(?v,?b3) ^ swrlb:lessThanOrEqual(?v,?b2)
+     -> ex:menunjukkanStatusSiaga(?m, ex:Siaga3)
+R1d: ex:PengukuranTMA(?m) ^ ex:tmaDiukurDi(?m,?p) ^ ex:nilaiTMA_cm(?m,?v) ^ ex:batasSiaga3_cm(?p,?b3)
+     ^ swrlb:lessThanOrEqual(?v,?b3)
+     -> ex:menunjukkanStatusSiaga(?m, ex:Siaga4)
+
+# R2 — Pos pantau kritis (Siaga 1 atau 2)
+R2:  ex:PengukuranTMA(?m) ^ ex:tmaDiukurDi(?m,?p) ^ ex:menunjukkanStatusSiaga(?m,?s) ^ ex:levelSiaga(?s,?l)
+     ^ swrlb:lessThanOrEqual(?l,2)
+     -> ex:PosPantauKritis(?p)
+# Catatan: SWRL monoton & tanpa agregasi, jadi "pengukuran terakhir" ditangani dengan memuat
+# hanya jendela pengukuran aktif (mis. 6 jam terakhir) ke named graph yang di-reasoning.
+
+# R3 — Propagasi peringatan hulu → hilir (memakai ex:beradaDiHuluDari yang transitif)
+R3:  ex:PosPantauKritis(?p) ^ ex:beradaDiHuluDari(?p,?q) ^ ex:posPantauReferensi(?k,?q)
+     -> ex:WilayahRisikoBanjirTinggi(?k)
+
+# R4 — Wilayah dengan pos referensi kritis
+R4:  ex:Kelurahan(?k) ^ ex:posPantauReferensi(?k,?p) ^ ex:PosPantauKritis(?p)
+     -> ex:WilayahRisikoBanjirTinggi(?k)
+
+# R5 — Indeks risiko Perka BNPB 2/2012: R = H x V / C
+R5a: ex:indeksAncaman(?k,?h) ^ ex:indeksKerentanan(?k,?v) ^ ex:indeksKapasitas(?k,?c)
+     ^ swrlb:multiply(?hv,?h,?v) ^ swrlb:divide(?r,?hv,?c) ^ swrlb:greaterThanOrEqual(?r,1.0)
+     -> ex:memilikiTingkatRisiko(?k, ex:RisikoTinggi) ^ ex:WilayahRisikoBanjirTinggi(?k)
+R5b: (anteseden sama) ^ swrlb:greaterThanOrEqual(?r,0.6) ^ swrlb:lessThan(?r,1.0)
+     -> ex:memilikiTingkatRisiko(?k, ex:RisikoSedang)
+R5c: (anteseden sama) ^ swrlb:lessThan(?r,0.6)
+     -> ex:memilikiTingkatRisiko(?k, ex:RisikoRendah)
+
+# R6 — Rute tidak aman: melewati ruas yang diputus banjir yang masih aktif
+R6:  ex:RuteEvakuasi(?r) ^ ex:melewatiRuas(?r,?j) ^ ex:memutusRuasJalan(?e,?j) ^ ex:sedangAktif(?e,true)
+     -> ex:RuteEvakuasiTidakAman(?r)
+
+# R7 — Lokasi pengungsian penuh
+R7:  ex:LokasiPengungsian(?l) ^ ex:kapasitasJiwa(?l,?c) ^ ex:jumlahPenghuni(?l,?n)
+     ^ swrlb:greaterThanOrEqual(?n,?c)
+     -> ex:LokasiPengungsianPenuh(?l)
+
+# R8 — Kandidat rekomendasi rute bagi wilayah berisiko tinggi
+R8:  ex:WilayahRisikoBanjirTinggi(?k) ^ ex:RuteEvakuasi(?r) ^ ex:titikAsal(?r,?k)
+     -> ex:rekomendasiRute(?k,?r)
+# Penyaringan akhir (closed-world) di SPARQL, karena OWL/SWRL berasumsi dunia terbuka:
+#   SELECT ?k ?r WHERE { ?k ex:rekomendasiRute ?r . ?r ex:titikTujuan ?l .
+#     FILTER NOT EXISTS { ?r a ex:RuteEvakuasiTidakAman }
+#     FILTER NOT EXISTS { ?l a ex:LokasiPengungsianPenuh } }
+
+# Aksioma OWL/RDFS pendukung (sudah ada di ontology_tbox.ttl):
+#  - beradaDiHuluDari, bagianDari, bermuaraKe : owl:TransitiveProperty
+#  - beradaDiHilirDari owl:inverseOf beradaDiHuluDari ; digenangiOleh owl:inverseOf menggenangiWilayah
+#  - rdfs:subPropertyOf (mis. menggenangiWilayah ⊑ berdampakPada) dan rdfs:subClassOf (BanjirKiriman ⊑ BanjirLuapanSungai)
+#  - rdfs:domain/range → pengetikan otomatis individu

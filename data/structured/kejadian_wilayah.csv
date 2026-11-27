@@ -1,0 +1,15 @@
+id_kejadian,id_kelurahan,kedalaman_cm,keterangan,status_data,sumber
+KB_2025_01_JKT,KEL_CENGKARENGBARAT,80,"Masih 7 RT tergenang per 31 Jan 2025",faktual,https://www.kompas.tv/info-publik/570716/bpbd-jakarta-9-rt-masih-tergenang-banjir-2-749-jiwa-mengungsi
+KB_2025_01_JKT,KEL_TEGALALUR,80,"5 RT (30 Jan), 2 RT (31 Jan)",faktual,https://www.metrotvnews.com/read/NG9CQWLq-hujan-lebat-di-jakarta-34-rt-masih-terendam-banjir
+KB_2025_01_JKT,KEL_CENGKARENGTIMUR,80,"Termasuk 20 RT Cengkareng Barat-Timur (30 Jan)",faktual,https://www.metrotvnews.com/read/NG9CQWLq-hujan-lebat-di-jakarta-34-rt-masih-terendam-banjir
+KB_2025_01_JKT,KEL_RAWABUAYA,80,"1 RT (30 Jan)",faktual,https://www.metrotvnews.com/read/NG9CQWLq-hujan-lebat-di-jakarta-34-rt-masih-terendam-banjir
+KB_2025_01_JKT,KEL_PEGADUNGAN,80,"3 RT (30 Jan)",faktual,https://www.metrotvnews.com/read/NG9CQWLq-hujan-lebat-di-jakarta-34-rt-masih-terendam-banjir
+KB_2025_01_JKT,KEL_BIDARACINA,150,"3 RT, luapan Ciliwung 30-150 cm",faktual,https://www.merahputih.com/post/read/24-rt-dan-1-ruas-jalan-di-jakarta-masih-banjir-ribuan-warga-mengungsi
+KB_2025_03_BKS,KEL_TELUKPUCUNG,300,"Kampung Lebak; BPBD ±180 cm, BNPB hingga 3 m",faktual,https://www.detik.com/edu/detikpedia/d-7807929/ini-penyebab-banjir-bekasi-sampai-terendam-3-meter/amp
+KB_2025_03_BKS,KEL_KALIBARU,100,"RT 1, 8, 9 RW 03",faktual,https://www.metrotvnews.com/read/kqYCYZ3A-20-titik-banjir-kepung-kota-bekasi
+KB_2025_03_BKS,KEL_JATIRASA,,"Perumahan Pondok Gede Permai terendam",faktual,https://katadata.co.id/berita/nasional/67c6bb79e6d91/bnpb-ketinggian-banjir-di-bekasi-capai-tiga-meter
+KB_2026_01A_JKT,KEL_RAWABUAYA,150,"Ketinggian hingga 1,5 m",faktual,https://www.metrotvnews.com/read/bw6C2J0O-bpbd-dki-banjir-rendam-132-rt-ketinggian-air-capai-15-meter-di-rawa-buaya-jakbar
+KB_2026_01A_JKT,KEL_DURIKOSAMBI,,"5 RT (23 Jan 2026)",faktual,https://www.idntimes.com/news/indonesia/imbas-hujan-deras-125-rt-dan-14-ruas-jalan-jakarta-tergenang-banjir-00-jkxzp-gnzbws
+KB_2026_01A_JKT,KEL_KAPUKMUARA,40,"2 RT, curah hujan tinggi",faktual,https://news.detik.com/berita/d-8321754/125-rt-dan-16-jalan-di-jakarta-masih-banjir-ketinggian-capai-1-2-meter
+KB_2026_01B_JKT,KEL_CIPINANGMELAYU,,"RW 04 terendam (29 Jan 2026)",faktual,https://www.metrotvnews.com/read/NnjCWZnd-bpbd-dki-puluhan-warga-masih-mengungsi-akibat-banjir
+KB_2026_01B_JKT,KEL_KARETTENGSIN,,"Warga mengungsi ke RPTRA Segas & Masjid Muhajirin",faktual,https://www.metrotvnews.com/read/NnjCWZnd-bpbd-dki-puluhan-warga-masih-mengungsi-akibat-banjir

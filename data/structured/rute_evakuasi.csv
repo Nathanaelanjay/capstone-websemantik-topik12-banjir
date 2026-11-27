@@ -1,0 +1,8 @@
+id_rute,nama,id_kelurahan_asal,id_lokasi_tujuan,urutan_ruas,jarak_km,status_data
+RT_01,Kampung Melayu → GOR Jatinegara,KEL_KAMPUNGMELAYU,LP_S01,RJ_01|RJ_02,1.8,simulasi
+RT_02,Bukit Duri → SDN Bukit Duri,KEL_BUKITDURI,LP_S02,RJ_03,0.7,simulasi
+RT_03,Bidara Cina → GOR Jatinegara,KEL_BIDARACINA,LP_S01,RJ_02,0.9,simulasi
+RT_04,Rawa Buaya → Masjid Baitul Rahman,KEL_RAWABUAYA,LP_02,RJ_04,0.6,simulasi
+RT_05,Rawa Buaya → Masjid Hidayatussalam,KEL_RAWABUAYA,LP_03,RJ_05,1.2,simulasi
+RT_06,Teluk Pucung → Musala Jumiatur Khair,KEL_TELUKPUCUNG,LP_01,RJ_06,0.4,simulasi
+RT_07,Teluk Pucung → GSG Bekasi Utara,KEL_TELUKPUCUNG,LP_S03,RJ_07,2.5,simulasi

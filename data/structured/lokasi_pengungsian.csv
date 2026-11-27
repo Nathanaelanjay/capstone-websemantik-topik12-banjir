@@ -1,0 +1,12 @@
+id_lokasi,nama,jenis_bangunan,id_kelurahan,id_kejadian,jumlah_penghuni_jiwa,jumlah_kk,kapasitas_jiwa,status_kapasitas,status_data,sumber
+LP_01,Musala Jumiatur Khair,Musala,KEL_TELUKPUCUNG,KB_2025_03_BKS,360,47,300,simulasi,faktual,https://www.menpan.go.id/site/berita-terkini/berita-daerah/bnpb-kerahkan-bantuan-untuk-51-320-jiwa-terdampak-banjir-jabodetabek
+LP_02,Masjid Baitul Rahman,Masjid,KEL_RAWABUAYA,KB_2026_01A_JKT,97,20,150,simulasi,faktual,https://www.metrotvnews.com/read/b7WCmE9v-iupdatei-banjir-jakarta-19-rt-masih-terendam-ratusan-orang-mengungsi
+LP_03,Masjid Hidayatussalam,Masjid,KEL_RAWABUAYA,KB_2026_01A_JKT,9,3,80,simulasi,faktual,https://www.metrotvnews.com/read/b7WCmE9v-iupdatei-banjir-jakarta-19-rt-masih-terendam-ratusan-orang-mengungsi
+LP_04,Masjid Al Muqorrobin,Masjid,KEL_CIPINANGMELAYU,KB_2026_01A_JKT,69,18,60,simulasi,faktual,https://www.idntimes.com/news/indonesia/imbas-hujan-deras-125-rt-dan-14-ruas-jalan-jakarta-tergenang-banjir-00-jkxzp-gnzbws/amp
+LP_05,RPTRA Segas RW 06,RPTRA,KEL_KARETTENGSIN,KB_2026_01B_JKT,,,100,simulasi,faktual,https://www.metrotvnews.com/read/NnjCWZnd-bpbd-dki-puluhan-warga-masih-mengungsi-akibat-banjir
+LP_06,Aula Masjid Muhajirin RW 07,Masjid,KEL_KARETTENGSIN,KB_2026_01B_JKT,,,120,simulasi,faktual,https://www.metrotvnews.com/read/NnjCWZnd-bpbd-dki-puluhan-warga-masih-mengungsi-akibat-banjir
+LP_07,Masjid Jami Al Khaeer,Masjid,KEL_KEDAUNGKALIANGKE,,28,11,100,simulasi,faktual,https://www.liputan6.com/news/read/6263979/banjir-rendam-114-rt-di-jakarta-bpbd-catat-1349-warga-mengungsi
+LP_08,Masjid Jami Al Fudhollah RT 01 RW 08,Masjid,KEL_KEDAUNGKALIANGKE,,60,13,100,simulasi,faktual,https://www.liputan6.com/news/read/6263979/banjir-rendam-114-rt-di-jakarta-bpbd-catat-1349-warga-mengungsi
+LP_S01,GOR Kecamatan Jatinegara (simulasi),GOR,KEL_BIDARACINA,,0,0,500,simulasi,simulasi,-
+LP_S02,Sekolah Dasar Negeri Bukit Duri (simulasi),Sekolah,KEL_BUKITDURI,,0,0,250,simulasi,simulasi,-
+LP_S03,Gedung Serbaguna Kecamatan Bekasi Utara (simulasi),Gedung Serbaguna,KEL_TELUKPUCUNG,,0,0,600,simulasi,simulasi,-

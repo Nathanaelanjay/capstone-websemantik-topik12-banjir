@@ -1,0 +1,4 @@
+Perka BNPB No. 2 Tahun 2012 tentang Pedoman Umum Pengkajian Risiko Bencana — ringkasan
+Sumber: BNPB — https://bpba.acehprov.go.id/media/2022.09/perka_951.pdf (2012-01-01)
+
+[Ringkasan tim] Pedoman ini menilai tingkat risiko suatu kawasan dari tiga komponen: tingkat ancaman (bahaya), tingkat kerentanan kawasan yang terancam, dan tingkat kapasitas kawasan tersebut. Rumus dasar yang lazim dipakai adalah Risiko = Ancaman x Kerentanan / Kapasitas. Peta risiko disusun dengan menumpangsusunkan peta ancaman, peta kerentanan, dan peta kapasitas menggunakan SIG. Upaya pengurangan risiko dilakukan dengan memperkecil ancaman, mengurangi kerentanan, atau meningkatkan kapasitas.

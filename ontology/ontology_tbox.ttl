@@ -1,0 +1,969 @@
+###############################################################################
+#  ontology_tbox.ttl
+#  Ontologi T-Box: Sistem Inferensi Mitigasi Risiko Bencana Banjir
+#                  & Rute Evakuasi (Topik No. 12)
+#  Target SDGs  : Goal 11 (Target 11.5) & Goal 13 (Target 13.1)
+#  Mata Kuliah  : IN264 Web Semantik
+#  Tahap        : 1 (Milestone 1) - Desain Ontologi T-Box
+#  Studi kasus  : Jabodetabek (DAS Ciliwung, Kali Bekasi, dan sungai DKI)
+#
+#  Isi file:
+#   (A) Deklarasi ontologi & prefix
+#   (B) Hierarki kelas (single root: ex:EntitasMitigasiBanjir)
+#   (C) Kelas hasil inferensi (target aturan SWRL/OWL di Tahap 4)
+#   (D) Aksioma disjoint
+#   (E) Object property + hierarki (rdfs:subPropertyOf)
+#   (F) Datatype property + hierarki
+#   (G) Properti pencocokan sinonim ex:search_terms
+#   (H) Kosakata terkendali (individu StatusSiaga & TingkatRisiko)
+###############################################################################
+
+@prefix ex:     <http://example.org/floodrisk#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix dbr:    <http://dbpedia.org/resource/> .
+
+###############################################################################
+# (A) DEKLARASI ONTOLOGI
+###############################################################################
+
+<http://example.org/floodrisk> a owl:Ontology ;
+    rdfs:label "Ontologi Mitigasi Risiko Banjir & Rute Evakuasi"@id ;
+    rdfs:comment "T-Box untuk menstandarkan pengetahuan tentang pos pantau tinggi muka air, kejadian banjir, wilayah terdampak, lokasi pengungsian, dan rute evakuasi di Jabodetabek. Dirancang untuk inferensi status risiko (Tahap 4) dan integrasi Linked Open Data (Tahap 3)."@id ;
+    dcterms:subject "SDG 11.5; SDG 13.1" ;
+    owl:versionInfo "1.0 - Milestone 1" .
+
+###############################################################################
+# (B) HIERARKI KELAS — SINGLE ROOT
+###############################################################################
+
+# ---------- Akar tunggal ----------
+ex:EntitasMitigasiBanjir a owl:Class ;
+    rdfs:label "Entitas Mitigasi Banjir"@id , "Flood Mitigation Entity"@en ;
+    rdfs:comment "Kelas akar tunggal (single root). Semua konsep domain mitigasi banjir merupakan turunan kelas ini."@id ;
+    ex:search_terms "entitas" , "objek mitigasi banjir" .
+
+# ======================= 1. ENTITAS SPASIAL =======================
+ex:EntitasSpasial a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Entitas Spasial"@id ;
+    rdfs:comment "Segala sesuatu yang memiliki lokasi geografis (wilayah, sungai, infrastruktur)."@id ;
+    skos:closeMatch schema:Place ;
+    ex:search_terms "lokasi" , "tempat" , "titik" , "kawasan" .
+
+# ---- 1.1 Wilayah administratif ----
+ex:Wilayah a owl:Class ;
+    rdfs:subClassOf ex:EntitasSpasial ;
+    rdfs:label "Wilayah Administratif"@id ;
+    rdfs:comment "Satuan wilayah administratif pemerintahan Indonesia."@id ;
+    ex:search_terms "wilayah" , "daerah" , "area" , "region" .
+
+ex:Provinsi a owl:Class ;
+    rdfs:subClassOf ex:Wilayah ;
+    rdfs:label "Provinsi"@id ;
+    rdfs:comment "Wilayah administratif tingkat I (mis. DKI Jakarta, Jawa Barat)."@id ;
+    ex:search_terms "provinsi" , "prov." , "province" .
+
+ex:KotaKabupaten a owl:Class ;
+    rdfs:subClassOf ex:Wilayah ;
+    rdfs:label "Kota/Kabupaten"@id ;
+    rdfs:comment "Wilayah administratif tingkat II (kota, kota administrasi, atau kabupaten)."@id ;
+    ex:search_terms "kota" , "kabupaten" , "kab." , "kota administrasi" , "pemkot" , "pemkab" .
+
+ex:Kecamatan a owl:Class ;
+    rdfs:subClassOf ex:Wilayah ;
+    rdfs:label "Kecamatan"@id ;
+    rdfs:comment "Wilayah administratif di bawah kota/kabupaten."@id ;
+    ex:search_terms "kecamatan" , "kec." , "distrik" .
+
+ex:Kelurahan a owl:Class ;
+    rdfs:subClassOf ex:Wilayah ;
+    rdfs:label "Kelurahan/Desa"@id ;
+    rdfs:comment "Satuan wilayah terkecil yang dianalisis risiko banjirnya (kelurahan atau desa)."@id ;
+    ex:search_terms "kelurahan" , "kel." , "desa" , "kampung" .
+
+# ---- 1.2 Fitur hidrologi ----
+ex:FiturHidrologi a owl:Class ;
+    rdfs:subClassOf ex:EntitasSpasial ;
+    rdfs:label "Fitur Hidrologi"@id ;
+    rdfs:comment "Badan air alami atau buatan yang memengaruhi banjir."@id ;
+    ex:search_terms "badan air" , "perairan" .
+
+ex:Sungai a owl:Class ;
+    rdfs:subClassOf ex:FiturHidrologi ;
+    rdfs:label "Sungai"@id , "River"@en ;
+    rdfs:comment "Aliran air alami (sungai/kali) yang dapat meluap dan menyebabkan banjir."@id ;
+    skos:closeMatch dbr:River ;
+    ex:search_terms "sungai" , "kali" , "ci" , "river" , "aliran sungai" .
+
+ex:DaerahAliranSungai a owl:Class ;
+    rdfs:subClassOf ex:FiturHidrologi ;
+    rdfs:label "Daerah Aliran Sungai (DAS)"@id ;
+    rdfs:comment "Kawasan tangkapan air yang mengalirkan air hujan ke satu sungai utama."@id ;
+    ex:search_terms "das" , "daerah aliran sungai" , "catchment" , "daerah tangkapan air" .
+
+# ---- 1.3 Infrastruktur ----
+ex:Infrastruktur a owl:Class ;
+    rdfs:subClassOf ex:EntitasSpasial ;
+    rdfs:label "Infrastruktur"@id ;
+    rdfs:comment "Bangunan atau sarana fisik yang berperan dalam pemantauan, pengendalian banjir, maupun evakuasi."@id ;
+    ex:search_terms "infrastruktur" , "sarana" , "prasarana" , "fasilitas" .
+
+ex:InfrastrukturPemantauan a owl:Class ;
+    rdfs:subClassOf ex:Infrastruktur ;
+    rdfs:label "Infrastruktur Pemantauan"@id ;
+    rdfs:comment "Sarana pengamatan hidrometeorologi untuk peringatan dini banjir."@id ;
+    ex:search_terms "pos pengamatan" , "stasiun pengamatan" .
+
+ex:PosPantauTMA a owl:Class ;
+    rdfs:subClassOf ex:InfrastrukturPemantauan ;
+    rdfs:label "Pos Pantau Tinggi Muka Air"@id ;
+    rdfs:comment "Titik pengukuran tinggi muka air (TMA) sungai yang memiliki ambang batas status siaga 1–4."@id ;
+    ex:search_terms "pos pantau" , "pos pantau tma" , "peil schaal" , "pos duga air" , "pos tma" , "water gauge" .
+
+ex:Bendung a owl:Class ;
+    rdfs:subClassOf ex:PosPantauTMA ;
+    rdfs:label "Bendung"@id ;
+    rdfs:comment "Bangunan pembendung aliran sungai yang sekaligus menjadi pos pantau TMA (mis. Bendung Katulampa)."@id ;
+    ex:search_terms "bendung" , "bendungan" , "weir" .
+
+ex:PintuAir a owl:Class ;
+    rdfs:subClassOf ex:PosPantauTMA ;
+    rdfs:label "Pintu Air"@id ;
+    rdfs:comment "Bangunan pengatur aliran air yang dilengkapi pengukur TMA (mis. PA Manggarai, PA Karet)."@id ;
+    ex:search_terms "pintu air" , "pa" , "sluice gate" , "floodgate" .
+
+ex:StasiunCurahHujan a owl:Class ;
+    rdfs:subClassOf ex:InfrastrukturPemantauan ;
+    rdfs:label "Stasiun Curah Hujan"@id ;
+    rdfs:comment "Titik pengukuran curah hujan harian (mis. stasiun BMKG Halim)."@id ;
+    ex:search_terms "stasiun hujan" , "pos hujan" , "penakar hujan" , "rain gauge" , "stasiun bmkg" .
+
+ex:InfrastrukturPengendaliBanjir a owl:Class ;
+    rdfs:subClassOf ex:Infrastruktur ;
+    rdfs:label "Infrastruktur Pengendali Banjir"@id ;
+    rdfs:comment "Bangunan struktural untuk mengurangi ancaman banjir."@id ;
+    ex:search_terms "pengendali banjir" , "flood control" .
+
+ex:Tanggul a owl:Class ;
+    rdfs:subClassOf ex:InfrastrukturPengendaliBanjir ;
+    rdfs:label "Tanggul"@id ;
+    rdfs:comment "Struktur penahan luapan air sungai atau laut."@id ;
+    ex:search_terms "tanggul" , "turap" , "dinding penahan" , "levee" , "giant sea wall" .
+
+ex:PompaAir a owl:Class ;
+    rdfs:subClassOf ex:InfrastrukturPengendaliBanjir ;
+    rdfs:label "Rumah Pompa"@id ;
+    rdfs:comment "Stasiun pompa untuk membuang genangan ke sungai atau laut."@id ;
+    ex:search_terms "pompa" , "rumah pompa" , "pompa stasioner" , "pompa mobile" .
+
+ex:Waduk a owl:Class ;
+    rdfs:subClassOf ex:InfrastrukturPengendaliBanjir ;
+    rdfs:label "Waduk/Situ/Bendungan Kering"@id ;
+    rdfs:comment "Tampungan air untuk menahan debit puncak (waduk, situ, embung, bendungan kering)."@id ;
+    ex:search_terms "waduk" , "situ" , "embung" , "bendungan kering" , "dry dam" , "kolam retensi" .
+
+ex:FasilitasEvakuasi a owl:Class ;
+    rdfs:subClassOf ex:Infrastruktur ;
+    rdfs:label "Fasilitas Evakuasi"@id ;
+    rdfs:comment "Sarana yang dipakai untuk menampung atau melayani warga terdampak."@id ;
+    ex:search_terms "fasilitas evakuasi" , "posko" .
+
+ex:LokasiPengungsian a owl:Class ;
+    rdfs:subClassOf ex:FasilitasEvakuasi ;
+    rdfs:label "Lokasi Pengungsian"@id ;
+    rdfs:comment "Tempat penampungan sementara pengungsi (masjid, musala, sekolah, RPTRA, GOR, pos RW) yang memiliki kapasitas."@id ;
+    ex:search_terms "lokasi pengungsian" , "tempat pengungsian" , "titik pengungsian" , "posko pengungsian" , "tempat evakuasi sementara" , "tes" , "shelter" .
+
+ex:FasilitasKesehatan a owl:Class ;
+    rdfs:subClassOf ex:FasilitasEvakuasi ;
+    rdfs:label "Fasilitas Kesehatan"@id ;
+    rdfs:comment "Puskesmas, rumah sakit, atau posko kesehatan yang melayani pengungsi."@id ;
+    ex:search_terms "puskesmas" , "rumah sakit" , "rs" , "posko kesehatan" , "faskes" .
+
+ex:RuasJalan a owl:Class ;
+    rdfs:subClassOf ex:Infrastruktur ;
+    rdfs:label "Ruas Jalan"@id ;
+    rdfs:comment "Segmen jalan yang dapat dilalui rute evakuasi dan dapat tergenang."@id ;
+    ex:search_terms "jalan" , "jl." , "ruas jalan" , "akses jalan" , "road segment" .
+
+# ======================= 2. PERISTIWA =======================
+ex:Peristiwa a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Peristiwa"@id ;
+    rdfs:comment "Sesuatu yang terjadi pada waktu tertentu (kejadian, pengukuran, peringatan)."@id ;
+    skos:closeMatch schema:Event ;
+    ex:search_terms "peristiwa" , "kejadian" , "event" .
+
+ex:KejadianBanjir a owl:Class ;
+    rdfs:subClassOf ex:Peristiwa ;
+    rdfs:label "Kejadian Banjir"@id , "Flood Event"@en ;
+    rdfs:comment "Satu episode banjir yang tercatat pada rentang waktu dan wilayah tertentu."@id ;
+    skos:closeMatch dbr:Flood ;
+    ex:search_terms "banjir" , "kebanjiran" , "terendam" , "genangan" , "flood" , "banjir besar" .
+
+ex:BanjirLuapanSungai a owl:Class ;
+    rdfs:subClassOf ex:KejadianBanjir ;
+    rdfs:label "Banjir Luapan Sungai"@id ;
+    rdfs:comment "Banjir fluvial akibat debit sungai melampaui kapasitas alur."@id ;
+    ex:search_terms "luapan sungai" , "sungai meluap" , "kali meluap" , "banjir fluvial" , "luapan kali" .
+
+ex:BanjirKiriman a owl:Class ;
+    rdfs:subClassOf ex:BanjirLuapanSungai ;
+    rdfs:label "Banjir Kiriman"@id ;
+    rdfs:comment "Banjir luapan sungai yang dipicu hujan di wilayah hulu (mis. Puncak/Bogor), bukan hujan lokal."@id ;
+    ex:search_terms "banjir kiriman" , "air kiriman" , "kiriman dari hulu" , "kiriman bogor" .
+
+ex:BanjirGenanganLokal a owl:Class ;
+    rdfs:subClassOf ex:KejadianBanjir ;
+    rdfs:label "Banjir Genangan Lokal"@id ;
+    rdfs:comment "Banjir pluvial akibat hujan lokal deras dan drainase tidak mampu menampung."@id ;
+    ex:search_terms "genangan lokal" , "banjir lokal" , "drainase meluap" , "banjir pluvial" , "curah hujan tinggi" .
+
+ex:BanjirRob a owl:Class ;
+    rdfs:subClassOf ex:KejadianBanjir ;
+    rdfs:label "Banjir Rob"@id ;
+    rdfs:comment "Banjir pesisir akibat pasang air laut."@id ;
+    ex:search_terms "rob" , "banjir rob" , "pasang laut" , "banjir pesisir" , "tidal flood" .
+
+ex:Observasi a owl:Class ;
+    rdfs:subClassOf ex:Peristiwa ;
+    rdfs:label "Observasi Hidrometeorologi"@id ;
+    rdfs:comment "Satu kali pembacaan alat pada waktu tertentu."@id ;
+    ex:search_terms "pengukuran" , "pembacaan" , "observasi" , "pantauan" .
+
+ex:PengukuranTMA a owl:Class ;
+    rdfs:subClassOf ex:Observasi ;
+    rdfs:label "Pengukuran Tinggi Muka Air"@id ;
+    rdfs:comment "Pembacaan TMA (cm) di sebuah pos pantau pada waktu tertentu."@id ;
+    ex:search_terms "tinggi muka air" , "tma" , "ketinggian air" , "water level" , "debit air" .
+
+ex:PengukuranCurahHujan a owl:Class ;
+    rdfs:subClassOf ex:Observasi ;
+    rdfs:label "Pengukuran Curah Hujan"@id ;
+    rdfs:comment "Pembacaan curah hujan harian (mm/hari) di stasiun hujan."@id ;
+    ex:search_terms "curah hujan" , "intensitas hujan" , "mm per hari" , "rainfall" .
+
+ex:PeringatanDini a owl:Class ;
+    rdfs:subClassOf ex:Peristiwa ;
+    rdfs:label "Peringatan Dini"@id ;
+    rdfs:comment "Informasi peringatan yang dikeluarkan lembaga berwenang kepada wilayah tertentu."@id ;
+    ex:search_terms "peringatan dini" , "early warning" , "imbauan waspada" , "status waspada" .
+
+# ======================= 3. AGEN =======================
+ex:Agen a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Agen"@id ;
+    rdfs:comment "Pihak (organisasi atau kelompok manusia) yang bertindak atau terdampak."@id ;
+    ex:search_terms "pihak" , "aktor" , "agen" .
+
+ex:Organisasi a owl:Class ;
+    rdfs:subClassOf ex:Agen ;
+    rdfs:label "Organisasi"@id ;
+    rdfs:comment "Lembaga yang terlibat dalam penanggulangan banjir."@id ;
+    ex:search_terms "organisasi" , "lembaga" , "instansi" .
+
+ex:LembagaPemerintah a owl:Class ;
+    rdfs:subClassOf ex:Organisasi ;
+    rdfs:label "Lembaga Pemerintah"@id ;
+    rdfs:comment "Instansi pemerintah seperti BNPB, BPBD, BMKG, BBWS, Dinas SDA."@id ;
+    skos:closeMatch schema:GovernmentOrganization ;
+    ex:search_terms "bnpb" , "bpbd" , "bmkg" , "bbws" , "dinas sda" , "pemerintah daerah" , "basarnas" .
+
+ex:KelompokPenduduk a owl:Class ;
+    rdfs:subClassOf ex:Agen ;
+    rdfs:label "Kelompok Penduduk"@id ;
+    rdfs:comment "Sekelompok warga pada suatu wilayah (diukur dalam jiwa/KK)."@id ;
+    ex:search_terms "warga" , "penduduk" , "masyarakat" , "kk" , "jiwa" .
+
+ex:KelompokRentan a owl:Class ;
+    rdfs:subClassOf ex:KelompokPenduduk ;
+    rdfs:label "Kelompok Rentan"@id ;
+    rdfs:comment "Warga yang membutuhkan prioritas evakuasi (lansia, balita, ibu hamil, penyandang disabilitas)."@id ;
+    ex:search_terms "kelompok rentan" , "lansia" , "balita" , "ibu hamil" , "disabilitas" , "difabel" .
+
+# ======================= 4. RENCANA MITIGASI =======================
+ex:RencanaMitigasi a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Rencana Mitigasi"@id ;
+    rdfs:comment "Rencana atau rekomendasi tindakan untuk mengurangi dampak banjir."@id ;
+    ex:search_terms "rencana" , "mitigasi" , "rencana kontinjensi" .
+
+ex:RuteEvakuasi a owl:Class ;
+    rdfs:subClassOf ex:RencanaMitigasi ;
+    rdfs:label "Rute Evakuasi"@id ;
+    rdfs:comment "Jalur dari wilayah asal menuju lokasi pengungsian melalui satu atau beberapa ruas jalan."@id ;
+    ex:search_terms "rute evakuasi" , "jalur evakuasi" , "jalur penyelamatan" , "evacuation route" .
+
+ex:RekomendasiTindakan a owl:Class ;
+    rdfs:subClassOf ex:RencanaMitigasi ;
+    rdfs:label "Rekomendasi Tindakan"@id ;
+    rdfs:comment "Saran tindakan yang dihasilkan sistem (mis. evakuasi kelompok rentan, siagakan perahu karet)."@id ;
+    ex:search_terms "rekomendasi" , "imbauan" , "saran tindakan" , "instruksi evakuasi" .
+
+# ======================= 5. KONSEP RISIKO =======================
+ex:KonsepRisiko a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Konsep Risiko"@id ;
+    rdfs:comment "Kosakata terkendali untuk status dan tingkat risiko."@id ;
+    ex:search_terms "risiko" , "status" , "tingkat bahaya" .
+
+ex:StatusSiaga a owl:Class ;
+    rdfs:subClassOf ex:KonsepRisiko ;
+    rdfs:label "Status Siaga"@id ;
+    rdfs:comment "Status siaga pos pantau TMA (Siaga 4 = normal s.d. Siaga 1 = bahaya). Kelas tertutup berisi empat individu."@id ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ex:Siaga1 ex:Siaga2 ex:Siaga3 ex:Siaga4 ) ] ;
+    ex:search_terms "siaga" , "status siaga" , "level siaga" , "alert level" .
+
+ex:TingkatRisiko a owl:Class ;
+    rdfs:subClassOf ex:KonsepRisiko ;
+    rdfs:label "Tingkat Risiko"@id ;
+    rdfs:comment "Kelas risiko bencana (Rendah, Sedang, Tinggi) mengacu pada Perka BNPB No. 2/2012."@id ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ex:RisikoRendah ex:RisikoSedang ex:RisikoTinggi ) ] ;
+    ex:search_terms "tingkat risiko" , "kelas risiko" , "indeks risiko" , "risk level" .
+
+# ======================= 6. SUMBER INFORMASI =======================
+ex:SumberInformasi a owl:Class ;
+    rdfs:subClassOf ex:EntitasMitigasiBanjir ;
+    rdfs:label "Sumber Informasi"@id ;
+    rdfs:comment "Dokumen asal fakta (provenance) untuk ekstraksi NLP."@id ;
+    ex:search_terms "sumber" , "dokumen" , "referensi" .
+
+ex:Regulasi a owl:Class ;
+    rdfs:subClassOf ex:SumberInformasi ;
+    rdfs:label "Regulasi"@id ;
+    rdfs:comment "Peraturan perundang-undangan (UU, PP, Perka/Perban BNPB, Pergub)."@id ;
+    skos:closeMatch schema:Legislation ;
+    ex:search_terms "undang-undang" , "uu" , "peraturan pemerintah" , "pp" , "perka bnpb" , "pergub" , "regulasi" .
+
+ex:ArtikelBerita a owl:Class ;
+    rdfs:subClassOf ex:SumberInformasi ;
+    rdfs:label "Artikel Berita"@id ;
+    rdfs:comment "Laporan media daring tentang kejadian banjir."@id ;
+    skos:closeMatch schema:NewsArticle ;
+    ex:search_terms "berita" , "artikel" , "liputan" , "news" .
+
+ex:LaporanResmi a owl:Class ;
+    rdfs:subClassOf ex:SumberInformasi ;
+    rdfs:label "Laporan Resmi"@id ;
+    rdfs:comment "Rilis atau laporan situasi dari lembaga (BNPB, BPBD, BMKG)."@id ;
+    ex:search_terms "laporan situasi" , "siaran pers" , "rilis" , "infografis bnpb" , "sitrep" .
+
+###############################################################################
+# (C) KELAS HASIL INFERENSI (diisi oleh reasoner pada Tahap 4)
+###############################################################################
+
+ex:PosPantauKritis a owl:Class ;
+    rdfs:subClassOf ex:PosPantauTMA ;
+    rdfs:label "Pos Pantau Kritis"@id ;
+    rdfs:comment "INFERRED. Pos pantau yang pengukuran terakhirnya berstatus Siaga 1 atau Siaga 2 (aturan R2)."@id ;
+    ex:search_terms "pos kritis" , "pos siaga 1" , "pos siaga 2" .
+
+ex:WilayahRisikoBanjirTinggi a owl:Class ;
+    rdfs:subClassOf ex:Kelurahan ;
+    rdfs:label "Wilayah Risiko Banjir Tinggi"@id ;
+    rdfs:comment "INFERRED. Kelurahan dengan pos referensi kritis (R4) atau indeks risiko > 0,6 (R5)."@id ;
+    ex:search_terms "rawan banjir" , "wilayah rawan" , "risiko banjir tinggi" , "zona merah banjir" .
+
+ex:RuteEvakuasiTidakAman a owl:Class ;
+    rdfs:subClassOf ex:RuteEvakuasi ;
+    rdfs:label "Rute Evakuasi Tidak Aman"@id ;
+    rdfs:comment "INFERRED. Rute yang melewati ruas jalan terputus/tergenang oleh kejadian banjir aktif (R6)."@id ;
+    ex:search_terms "jalur terputus" , "rute tidak aman" , "jalan tidak bisa dilalui" .
+
+ex:LokasiPengungsianPenuh a owl:Class ;
+    rdfs:subClassOf ex:LokasiPengungsian ;
+    rdfs:label "Lokasi Pengungsian Penuh"@id ;
+    rdfs:comment "INFERRED. Lokasi pengungsian yang jumlah penghuninya >= kapasitas (R7)."@id ;
+    ex:search_terms "pengungsian penuh" , "melebihi kapasitas" , "overkapasitas" .
+
+###############################################################################
+# (D) AKSIOMA DISJOINT (mencegah kesalahan logika klasifikasi)
+###############################################################################
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:EntitasSpasial ex:Peristiwa ex:Agen ex:RencanaMitigasi ex:KonsepRisiko ex:SumberInformasi ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Wilayah ex:FiturHidrologi ex:Infrastruktur ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Provinsi ex:KotaKabupaten ex:Kecamatan ex:Kelurahan ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Sungai ex:DaerahAliranSungai ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:InfrastrukturPemantauan ex:InfrastrukturPengendaliBanjir ex:FasilitasEvakuasi ex:RuasJalan ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:PosPantauTMA ex:StasiunCurahHujan ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:KejadianBanjir ex:Observasi ex:PeringatanDini ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:BanjirLuapanSungai ex:BanjirGenanganLokal ex:BanjirRob ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:PengukuranTMA ex:PengukuranCurahHujan ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Organisasi ex:KelompokPenduduk ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:RuteEvakuasi ex:RekomendasiTindakan ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:StatusSiaga ex:TingkatRisiko ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Regulasi ex:ArtikelBerita ex:LaporanResmi ) .
+
+###############################################################################
+# (E) OBJECT PROPERTY + HIERARKI (rdfs:subPropertyOf)
+###############################################################################
+
+# ---------- Kelompok P1: lokasi ----------
+ex:berlokasiDi a owl:ObjectProperty ;
+    rdfs:label "berlokasi di"@id ;
+    rdfs:comment "Super-properti: entitas spasial terletak di dalam suatu wilayah."@id ;
+    rdfs:domain ex:EntitasSpasial ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "di" , "terletak di" , "berada di" , "berlokasi di" , "kawasan" .
+
+ex:beradaDiKelurahan a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:berlokasiDi ;
+    rdfs:label "berada di kelurahan"@id ;
+    rdfs:comment "Infrastruktur terletak tepat di satu kelurahan."@id ;
+    rdfs:domain ex:Infrastruktur ;
+    rdfs:range  ex:Kelurahan ;
+    ex:search_terms "di kelurahan" , "kel." , "rt/rw" .
+
+ex:bagianDari a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:subPropertyOf ex:berlokasiDi ;
+    rdfs:label "bagian dari"@id ;
+    rdfs:comment "Hierarki administratif (kelurahan ⊂ kecamatan ⊂ kota ⊂ provinsi). Transitif."@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "bagian dari" , "termasuk wilayah" , "masuk wilayah" .
+
+# ---------- Kelompok P2: keterkaitan sungai ----------
+ex:terkaitSungai a owl:ObjectProperty ;
+    rdfs:label "terkait sungai"@id ;
+    rdfs:comment "Super-properti: entitas memiliki hubungan dengan sebuah sungai."@id ;
+    rdfs:domain ex:EntitasMitigasiBanjir ;
+    rdfs:range  ex:Sungai ;
+    ex:search_terms "sungai" , "kali" , "terkait sungai" .
+
+ex:dilaluiSungai a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:terkaitSungai ;
+    rdfs:label "dilalui sungai"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  ex:Sungai ;
+    ex:search_terms "bantaran" , "dilalui" , "pinggir kali" , "tepi sungai" , "sepanjang sungai" .
+
+ex:memantauSungai a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:terkaitSungai ;
+    rdfs:label "memantau sungai"@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  ex:Sungai ;
+    ex:search_terms "memantau" , "mengukur sungai" , "pos sungai" .
+
+ex:disebabkanLuapan a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:terkaitSungai ;
+    rdfs:label "disebabkan luapan"@id ;
+    rdfs:domain ex:BanjirLuapanSungai ;
+    rdfs:range  ex:Sungai ;
+    ex:search_terms "luapan" , "meluapnya" , "akibat luapan" , "kiriman dari" .
+
+ex:bagianDAS a owl:ObjectProperty ;
+    rdfs:label "bagian DAS"@id ;
+    rdfs:comment "Sungai termasuk dalam suatu daerah aliran sungai."@id ;
+    rdfs:domain ex:Sungai ;
+    rdfs:range  ex:DaerahAliranSungai ;
+    ex:search_terms "das" , "anak sungai" , "sub-das" .
+
+ex:bermuaraKe a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "bermuara ke"@id ;
+    rdfs:comment "Sungai mengalir/bermuara ke sungai lain. Transitif."@id ;
+    rdfs:domain ex:Sungai ;
+    rdfs:range  ex:Sungai ;
+    ex:search_terms "bermuara" , "pertemuan" , "mengalir ke" .
+
+# ---------- Kelompok P3: hulu-hilir antar pos pantau ----------
+ex:beradaDiHuluDari a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "berada di hulu dari"@id ;
+    rdfs:comment "Pos A berada di hulu pos B pada sistem sungai yang sama (Katulampa → Depok → Manggarai). Transitif; dipakai untuk propagasi peringatan."@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  ex:PosPantauTMA ;
+    ex:search_terms "hulu" , "di atas" , "upstream" .
+
+ex:beradaDiHilirDari a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf ex:beradaDiHuluDari ;
+    rdfs:label "berada di hilir dari"@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  ex:PosPantauTMA ;
+    ex:search_terms "hilir" , "downstream" .
+
+ex:posPantauReferensi a owl:ObjectProperty ;
+    rdfs:label "pos pantau referensi"@id ;
+    rdfs:comment "Pos pantau yang dijadikan acuan peringatan bagi kelurahan (mis. BPBD menyebut daftar kelurahan rawan saat Katulampa siaga)."@id ;
+    rdfs:domain ex:Kelurahan ;
+    rdfs:range  ex:PosPantauTMA ;
+    ex:search_terms "waspada jika" , "terdampak bila" , "acuan pos" .
+
+# ---------- Kelompok P4: dampak kejadian ----------
+ex:berdampakPada a owl:ObjectProperty ;
+    rdfs:label "berdampak pada"@id ;
+    rdfs:comment "Super-properti: kejadian banjir memengaruhi entitas spasial."@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  ex:EntitasSpasial ;
+    ex:search_terms "berdampak" , "melanda" , "berdampak pada" , "mengenai" .
+
+ex:menggenangiWilayah a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:berdampakPada ;
+    rdfs:label "menggenangi wilayah"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  ex:Kelurahan ;
+    ex:search_terms "merendam" , "menggenangi" , "terendam" , "tergenang" .
+
+ex:digenangiOleh a owl:ObjectProperty ;
+    owl:inverseOf ex:menggenangiWilayah ;
+    rdfs:label "digenangi oleh"@id ;
+    rdfs:domain ex:Kelurahan ;
+    rdfs:range  ex:KejadianBanjir ;
+    ex:search_terms "dilanda banjir" , "kebanjiran" .
+
+ex:memutusRuasJalan a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:berdampakPada ;
+    rdfs:label "memutus ruas jalan"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  ex:RuasJalan ;
+    ex:search_terms "jalan tergenang" , "jalan terputus" , "tidak bisa dilalui" , "akses terputus" .
+
+ex:merusakInfrastruktur a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:berdampakPada ;
+    rdfs:label "merusak infrastruktur"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  ex:Infrastruktur ;
+    ex:search_terms "jebol" , "rusak" , "ambrol" , "tanggul jebol" .
+
+# ---------- Kelompok P5: observasi ----------
+ex:diukurDi a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "diukur di"@id ;
+    rdfs:comment "Super-properti: observasi dilakukan di satu infrastruktur pemantauan."@id ;
+    rdfs:domain ex:Observasi ;
+    rdfs:range  ex:InfrastrukturPemantauan ;
+    ex:search_terms "di pos" , "tercatat di" , "diukur di" .
+
+ex:tmaDiukurDi a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:diukurDi ;
+    rdfs:label "TMA diukur di"@id ;
+    rdfs:domain ex:PengukuranTMA ;
+    rdfs:range  ex:PosPantauTMA ;
+    ex:search_terms "tma di" , "ketinggian air di" .
+
+ex:hujanDiukurDi a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:diukurDi ;
+    rdfs:label "hujan diukur di"@id ;
+    rdfs:domain ex:PengukuranCurahHujan ;
+    rdfs:range  ex:StasiunCurahHujan ;
+    ex:search_terms "curah hujan di" , "hujan tercatat di" .
+
+ex:dipicuOleh a owl:ObjectProperty ;
+    rdfs:label "dipicu oleh"@id ;
+    rdfs:comment "Kejadian banjir dipicu oleh hasil observasi tertentu (mis. curah hujan ekstrem)."@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  ex:Observasi ;
+    ex:search_terms "dipicu" , "akibat" , "disebabkan" , "imbas" .
+
+# ---------- Kelompok P6: status & risiko ----------
+ex:memilikiStatusRisiko a owl:ObjectProperty ;
+    rdfs:label "memiliki status risiko"@id ;
+    rdfs:comment "Super-properti: entitas dikaitkan dengan kosakata status/risiko."@id ;
+    rdfs:domain ex:EntitasMitigasiBanjir ;
+    rdfs:range  ex:KonsepRisiko ;
+    ex:search_terms "berstatus" , "status" .
+
+ex:menunjukkanStatusSiaga a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:memilikiStatusRisiko ;
+    rdfs:label "menunjukkan status siaga"@id ;
+    rdfs:domain ex:PengukuranTMA ;
+    rdfs:range  ex:StatusSiaga ;
+    ex:search_terms "siaga 1" , "siaga 2" , "siaga 3" , "siaga 4" , "status siaga" .
+
+ex:memilikiTingkatRisiko a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:memilikiStatusRisiko ;
+    rdfs:label "memiliki tingkat risiko"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  ex:TingkatRisiko ;
+    ex:search_terms "risiko tinggi" , "risiko sedang" , "risiko rendah" , "kelas risiko" .
+
+# ---------- Kelompok P7: rute evakuasi ----------
+ex:komponenRute a owl:ObjectProperty ;
+    rdfs:label "komponen rute"@id ;
+    rdfs:comment "Super-properti: entitas spasial yang menyusun sebuah rute evakuasi."@id ;
+    rdfs:domain ex:RuteEvakuasi ;
+    rdfs:range  ex:EntitasSpasial ;
+    ex:search_terms "melalui" , "lewat" .
+
+ex:titikAsal a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:komponenRute ;
+    rdfs:label "titik asal"@id ;
+    rdfs:domain ex:RuteEvakuasi ;
+    rdfs:range  ex:Kelurahan ;
+    ex:search_terms "dari" , "berangkat dari" , "asal" .
+
+ex:titikTujuan a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:komponenRute ;
+    rdfs:label "titik tujuan"@id ;
+    rdfs:domain ex:RuteEvakuasi ;
+    rdfs:range  ex:LokasiPengungsian ;
+    ex:search_terms "menuju" , "ke" , "diungsikan ke" , "mengungsi di" , "mengungsi ke" .
+
+ex:melewatiRuas a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:komponenRute ;
+    rdfs:label "melewati ruas"@id ;
+    rdfs:domain ex:RuteEvakuasi ;
+    rdfs:range  ex:RuasJalan ;
+    ex:search_terms "melewati" , "melintasi" , "via" .
+
+ex:rekomendasiRute a owl:ObjectProperty ;
+    rdfs:label "rekomendasi rute"@id ;
+    rdfs:comment "INFERRED (R8). Rute evakuasi yang direkomendasikan bagi kelurahan berisiko tinggi."@id ;
+    rdfs:domain ex:Kelurahan ;
+    rdfs:range  ex:RuteEvakuasi ;
+    ex:search_terms "rute yang disarankan" , "jalur rekomendasi" .
+
+# ---------- Kelompok P8: kelembagaan & layanan ----------
+ex:melayaniWilayah a owl:ObjectProperty ;
+    rdfs:label "melayani wilayah"@id ;
+    rdfs:domain ex:FasilitasEvakuasi ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "melayani" , "menampung warga" , "untuk warga" .
+
+ex:dikelolaOleh a owl:ObjectProperty ;
+    rdfs:label "dikelola oleh"@id ;
+    rdfs:domain ex:Infrastruktur ;
+    rdfs:range  ex:Organisasi ;
+    ex:search_terms "dikelola" , "dioperasikan" , "milik" .
+
+ex:mengeluarkanPeringatan a owl:ObjectProperty ;
+    rdfs:label "mengeluarkan peringatan"@id ;
+    rdfs:domain ex:Organisasi ;
+    rdfs:range  ex:PeringatanDini ;
+    ex:search_terms "mengimbau" , "memperingatkan" , "mengeluarkan peringatan" .
+
+ex:peringatanUntuk a owl:ObjectProperty ;
+    rdfs:label "peringatan untuk"@id ;
+    rdfs:domain ex:PeringatanDini ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "warga di" , "diimbau waspada" , "berlaku untuk" .
+
+ex:menghuniWilayah a owl:ObjectProperty ;
+    rdfs:label "menghuni wilayah"@id ;
+    rdfs:domain ex:KelompokPenduduk ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "tinggal di" , "bermukim di" , "menghuni" .
+
+ex:rekomendasiUntuk a owl:ObjectProperty ;
+    rdfs:label "rekomendasi untuk"@id ;
+    rdfs:domain ex:RekomendasiTindakan ;
+    rdfs:range  ex:Wilayah ;
+    ex:search_terms "disarankan untuk" , "ditujukan kepada" .
+
+# ---------- Kelompok P9: provenance ----------
+ex:dilaporkanDalam a owl:ObjectProperty ;
+    rdfs:label "dilaporkan dalam"@id ;
+    rdfs:comment "Fakta/peristiwa berasal dari dokumen sumber tertentu (jejak hasil ekstraksi NLP)."@id ;
+    rdfs:domain ex:EntitasMitigasiBanjir ;
+    rdfs:range  ex:SumberInformasi ;
+    ex:search_terms "menurut" , "dikutip dari" , "berdasarkan data" , "dilaporkan" .
+
+ex:diterbitkanOleh a owl:ObjectProperty ;
+    rdfs:label "diterbitkan oleh"@id ;
+    rdfs:domain ex:SumberInformasi ;
+    rdfs:range  ex:Organisasi ;
+    ex:search_terms "diterbitkan" , "dirilis oleh" , "ditetapkan oleh" .
+
+###############################################################################
+# (F) DATATYPE PROPERTY + HIERARKI
+###############################################################################
+
+ex:nama a owl:DatatypeProperty ;
+    rdfs:label "nama"@id ;
+    rdfs:domain ex:EntitasMitigasiBanjir ;
+    rdfs:range  xsd:string ;
+    ex:search_terms "nama" , "bernama" .
+
+ex:kodeWilayah a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "kode wilayah Kemendagri"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:string ;
+    ex:search_terms "kode wilayah" , "kode kemendagri" .
+
+# ---- koordinat ----
+ex:koordinat a owl:DatatypeProperty ;
+    rdfs:label "koordinat"@id ;
+    rdfs:comment "Super-properti koordinat geografis WGS84."@id ;
+    rdfs:domain ex:EntitasSpasial ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "koordinat" .
+
+ex:latitude a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:koordinat ;
+    rdfs:label "lintang"@id ;
+    rdfs:domain ex:EntitasSpasial ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "lintang" , "latitude" , "lat" .
+
+ex:longitude a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:koordinat ;
+    rdfs:label "bujur"@id ;
+    rdfs:domain ex:EntitasSpasial ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "bujur" , "longitude" , "lon" .
+
+ex:elevasi_m a owl:DatatypeProperty ;
+    rdfs:label "elevasi (m dpl)"@id ;
+    rdfs:domain ex:EntitasSpasial ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "elevasi" , "ketinggian tanah" , "mdpl" .
+
+# ---- ambang batas pos pantau ----
+ex:ambangBatas_cm a owl:DatatypeProperty ;
+    rdfs:label "ambang batas (cm)"@id ;
+    rdfs:comment "Super-properti batas bawah status siaga pada pos pantau TMA."@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "batas siaga" , "ambang batas" , "threshold" .
+
+ex:batasSiaga3_cm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:ambangBatas_cm ;
+    rdfs:label "batas Siaga 3 (cm)"@id ;
+    rdfs:comment "TMA > nilai ini → minimal Siaga 3 (waspada)."@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "batas siaga 3" , "batas waspada" .
+
+ex:batasSiaga2_cm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:ambangBatas_cm ;
+    rdfs:label "batas Siaga 2 (cm)"@id ;
+    rdfs:comment "TMA > nilai ini → minimal Siaga 2 (kritis)."@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "batas siaga 2" , "batas kritis" .
+
+ex:batasSiaga1_cm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:ambangBatas_cm ;
+    rdfs:label "batas Siaga 1 (cm)"@id ;
+    rdfs:comment "TMA > nilai ini → Siaga 1 (bahaya/bencana)."@id ;
+    rdfs:domain ex:PosPantauTMA ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "batas siaga 1" , "batas bahaya" .
+
+# ---- nilai observasi ----
+ex:nilaiObservasi a owl:DatatypeProperty ;
+    rdfs:label "nilai observasi"@id ;
+    rdfs:comment "Super-properti nilai numerik hasil pengukuran."@id ;
+    rdfs:domain ex:Observasi ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "nilai" , "hasil ukur" .
+
+ex:nilaiTMA_cm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:nilaiObservasi ;
+    rdfs:label "nilai TMA (cm)"@id ;
+    rdfs:domain ex:PengukuranTMA ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "cm" , "sentimeter" , "tma" , "tinggi muka air" .
+
+ex:curahHujan_mm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:nilaiObservasi ;
+    rdfs:label "curah hujan (mm/hari)"@id ;
+    rdfs:domain ex:PengukuranCurahHujan ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "mm" , "mm/hari" , "milimeter" , "curah hujan" .
+
+ex:waktuObservasi a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "waktu observasi"@id ;
+    rdfs:domain ex:Observasi ;
+    rdfs:range  xsd:dateTime ;
+    ex:search_terms "pukul" , "wib" , "waktu" .
+
+# ---- atribut kejadian ----
+ex:tanggalMulai a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "tanggal mulai"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:date ;
+    ex:search_terms "tanggal" , "sejak" , "mulai" .
+
+ex:kedalamanMaks_cm a owl:DatatypeProperty ;
+    rdfs:label "kedalaman genangan maksimum (cm)"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "ketinggian genangan" , "kedalaman" , "setinggi" , "mencapai ketinggian" .
+
+ex:sedangAktif a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "sedang aktif"@id ;
+    rdfs:comment "true jika genangan belum surut (dipakai aturan R6)."@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:boolean ;
+    ex:search_terms "masih tergenang" , "belum surut" .
+
+# ---- jumlah jiwa (hierarki) ----
+ex:jumlahJiwa a owl:DatatypeProperty ;
+    rdfs:label "jumlah jiwa"@id ;
+    rdfs:comment "Super-properti seluruh hitungan orang."@id ;
+    rdfs:domain ex:EntitasMitigasiBanjir ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "jiwa" , "orang" , "warga" .
+
+ex:jumlahPenduduk a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "jumlah penduduk"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "jumlah penduduk" , "populasi" .
+
+ex:jumlahTerdampak a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "jumlah terdampak"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "terdampak" , "jiwa terdampak" , "warga terdampak" .
+
+ex:jumlahPengungsi a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "jumlah pengungsi"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "mengungsi" , "pengungsi" , "dievakuasi" .
+
+ex:jumlahKorbanJiwa a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "jumlah korban jiwa"@id ;
+    rdfs:domain ex:KejadianBanjir ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "meninggal" , "tewas" , "korban jiwa" , "korban meninggal" .
+
+ex:kapasitasJiwa a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "kapasitas (jiwa)"@id ;
+    rdfs:domain ex:LokasiPengungsian ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "kapasitas" , "daya tampung" .
+
+ex:jumlahPenghuni a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:jumlahJiwa ;
+    rdfs:label "jumlah penghuni saat ini"@id ;
+    rdfs:domain ex:LokasiPengungsian ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "ditampung" , "menampung" , "penghuni" .
+
+# ---- indeks risiko (Perka BNPB 2/2012: R = H x V / C) ----
+ex:indeksRisikoKomponen a owl:DatatypeProperty ;
+    rdfs:label "indeks komponen risiko"@id ;
+    rdfs:comment "Super-properti indeks 0–1 komponen risiko bencana."@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "indeks" .
+
+ex:indeksAncaman a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:indeksRisikoKomponen ;
+    rdfs:label "indeks ancaman (H)"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "indeks ancaman" , "bahaya" , "hazard" .
+
+ex:indeksKerentanan a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:indeksRisikoKomponen ;
+    rdfs:label "indeks kerentanan (V)"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "indeks kerentanan" , "kerentanan" , "vulnerability" .
+
+ex:indeksKapasitas a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:indeksRisikoKomponen ;
+    rdfs:label "indeks kapasitas (C)"@id ;
+    rdfs:domain ex:Wilayah ;
+    rdfs:range  xsd:decimal ;
+    ex:search_terms "indeks kapasitas" , "kapasitas daerah" , "capacity" .
+
+ex:levelSiaga a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "level siaga (angka)"@id ;
+    rdfs:domain ex:StatusSiaga ;
+    rdfs:range  xsd:integer ;
+    ex:search_terms "level" .
+
+ex:sumberURL a owl:DatatypeProperty ;
+    rdfs:label "URL sumber"@id ;
+    rdfs:domain ex:SumberInformasi ;
+    rdfs:range  xsd:anyURI ;
+    ex:search_terms "tautan" , "url" , "link" .
+
+ex:tanggalTerbit a owl:DatatypeProperty ;
+    rdfs:label "tanggal terbit"@id ;
+    rdfs:domain ex:SumberInformasi ;
+    rdfs:range  xsd:date ;
+    ex:search_terms "tanggal publikasi" , "tanggal terbit" .
+
+###############################################################################
+# (G) PROPERTI PENCOCOKAN SINONIM
+###############################################################################
+
+ex:search_terms a owl:DatatypeProperty ;
+    rdfs:label "search terms (sinonim)"@id ;
+    rdfs:comment "Daftar sinonim/variasi istilah mentah yang dipetakan ke URI kelas atau properti ini. Dipakai pipeline SBERT (Tahap 2) sebagai kandidat pembanding cosine similarity untuk Entity Resolution & Relation Extraction. Melekat pada IRI kelas/properti (OWL 2 punning)."@id ;
+    rdfs:range xsd:string ;
+    ex:search_terms "sinonim" , "alias" , "istilah lain" .
+
+###############################################################################
+# (H) KOSAKATA TERKENDALI (individu enumerasi)
+###############################################################################
+
+ex:Siaga4 a ex:StatusSiaga , owl:NamedIndividual ;
+    rdfs:label "Siaga 4 (Normal)"@id ;
+    ex:levelSiaga 4 ;
+    ex:search_terms "siaga 4" , "siaga iv" , "siaga empat" , "normal" , "aman" .
+
+ex:Siaga3 a ex:StatusSiaga , owl:NamedIndividual ;
+    rdfs:label "Siaga 3 (Waspada)"@id ;
+    ex:levelSiaga 3 ;
+    ex:search_terms "siaga 3" , "siaga iii" , "siaga tiga" , "waspada" .
+
+ex:Siaga2 a ex:StatusSiaga , owl:NamedIndividual ;
+    rdfs:label "Siaga 2 (Kritis)"@id ;
+    ex:levelSiaga 2 ;
+    ex:search_terms "siaga 2" , "siaga ii" , "siaga dua" , "kritis" .
+
+ex:Siaga1 a ex:StatusSiaga , owl:NamedIndividual ;
+    rdfs:label "Siaga 1 (Bahaya)"@id ;
+    ex:levelSiaga 1 ;
+    ex:search_terms "siaga 1" , "siaga i" , "siaga satu" , "bahaya" , "bencana" .
+
+[] a owl:AllDifferent ;
+   owl:distinctMembers ( ex:Siaga1 ex:Siaga2 ex:Siaga3 ex:Siaga4 ) .
+
+ex:RisikoRendah a ex:TingkatRisiko , owl:NamedIndividual ;
+    rdfs:label "Risiko Rendah"@id ;
+    ex:search_terms "risiko rendah" , "kelas rendah" .
+
+ex:RisikoSedang a ex:TingkatRisiko , owl:NamedIndividual ;
+    rdfs:label "Risiko Sedang"@id ;
+    ex:search_terms "risiko sedang" , "kelas sedang" .
+
+ex:RisikoTinggi a ex:TingkatRisiko , owl:NamedIndividual ;
+    rdfs:label "Risiko Tinggi"@id ;
+    ex:search_terms "risiko tinggi" , "kelas tinggi" .
+
+[] a owl:AllDifferent ;
+   owl:distinctMembers ( ex:RisikoRendah ex:RisikoSedang ex:RisikoTinggi ) .
+
+# ============================ AKHIR T-BOX ============================

@@ -1,0 +1,38 @@
+id_wilayah,nama,level,bagian_dari,sungai_dilalui,pos_pantau_referensi,indeks_ancaman,indeks_kerentanan,indeks_kapasitas,status_indeks,status_data
+PRV_DKI,DKI Jakarta,Provinsi,,,,,,,,faktual
+PRV_JABAR,Jawa Barat,Provinsi,,,,,,,,faktual
+KOT_JAKSEL,Jakarta Selatan,KotaKabupaten,PRV_DKI,,,,,,,faktual
+KOT_JAKTIM,Jakarta Timur,KotaKabupaten,PRV_DKI,,,,,,,faktual
+KOT_JAKBAR,Jakarta Barat,KotaKabupaten,PRV_DKI,,,,,,,faktual
+KOT_JAKPUS,Jakarta Pusat,KotaKabupaten,PRV_DKI,,,,,,,faktual
+KOT_JAKUT,Jakarta Utara,KotaKabupaten,PRV_DKI,,,,,,,faktual
+KOT_BEKASI,Kota Bekasi,KotaKabupaten,PRV_JABAR,,,,,,,faktual
+KOT_BOGOR,Kota Bogor,KotaKabupaten,PRV_JABAR,,,,,,,faktual
+KOT_DEPOK,Kota Depok,KotaKabupaten,PRV_JABAR,,,,,,,faktual
+KEC_TEBET,Tebet,Kecamatan,KOT_JAKSEL,,,,,,,faktual
+KEC_JATINEGARA,Jatinegara,Kecamatan,KOT_JAKTIM,,,,,,,faktual
+KEC_MAKASAR,Makasar,Kecamatan,KOT_JAKTIM,,,,,,,faktual
+KEC_CENGKARENG,Cengkareng,Kecamatan,KOT_JAKBAR,,,,,,,faktual
+KEC_KALIDERES,Kalideres,Kecamatan,KOT_JAKBAR,,,,,,,faktual
+KEC_TANAHABANG,Tanah Abang,Kecamatan,KOT_JAKPUS,,,,,,,faktual
+KEC_PENJARINGAN,Penjaringan,Kecamatan,KOT_JAKUT,,,,,,,faktual
+KEC_BEKASIUTARA,Bekasi Utara,Kecamatan,KOT_BEKASI,,,,,,,faktual
+KEC_MEDANSATRIA,Medan Satria,Kecamatan,KOT_BEKASI,,,,,,,faktual
+KEC_JATIASIH,Jatiasih,Kecamatan,KOT_BEKASI,,,,,,,faktual
+KEL_KEBONBARU,Kebon Baru,Kelurahan,KEC_TEBET,SGI_CILIWUNG,POS_KATULAMPA,0.80,0.70,0.50,simulasi,faktual
+KEL_BUKITDURI,Bukit Duri,Kelurahan,KEC_TEBET,SGI_CILIWUNG,POS_KATULAMPA,0.85,0.75,0.50,simulasi,faktual
+KEL_BIDARACINA,Bidara Cina,Kelurahan,KEC_JATINEGARA,SGI_CILIWUNG,POS_MANGGARAI,0.85,0.70,0.55,simulasi,faktual
+KEL_KAMPUNGMELAYU,Kampung Melayu,Kelurahan,KEC_JATINEGARA,SGI_CILIWUNG,POS_MANGGARAI,0.90,0.80,0.50,simulasi,faktual
+KEL_CIPINANGMELAYU,Cipinang Melayu,Kelurahan,KEC_MAKASAR,SGI_SUNTER,POS_SUNTER_HULU,0.75,0.65,0.55,simulasi,faktual
+KEL_CENGKARENGBARAT,Cengkareng Barat,Kelurahan,KEC_CENGKARENG,SGI_APURAN,POS_CENGKARENG_DRAIN,0.70,0.65,0.60,simulasi,faktual
+KEL_CENGKARENGTIMUR,Cengkareng Timur,Kelurahan,KEC_CENGKARENG,SGI_APURAN,POS_CENGKARENG_DRAIN,0.65,0.60,0.60,simulasi,faktual
+KEL_RAWABUAYA,Rawa Buaya,Kelurahan,KEC_CENGKARENG,SGI_ANGKE,POS_ANGKE_HULU,0.75,0.70,0.55,simulasi,faktual
+KEL_DURIKOSAMBI,Duri Kosambi,Kelurahan,KEC_CENGKARENG,SGI_ANGKE,POS_ANGKE_HULU,0.60,0.60,0.60,simulasi,faktual
+KEL_KEDAUNGKALIANGKE,Kedaung Kali Angke,Kelurahan,KEC_CENGKARENG,SGI_ANGKE,POS_ANGKE_HULU,0.70,0.65,0.55,simulasi,faktual
+KEL_TEGALALUR,Tegal Alur,Kelurahan,KEC_KALIDERES,SGI_CENGKARENG_DRAIN,POS_CENGKARENG_DRAIN,0.65,0.60,0.60,simulasi,faktual
+KEL_PEGADUNGAN,Pegadungan,Kelurahan,KEC_KALIDERES,SGI_CENGKARENG_DRAIN,POS_CENGKARENG_DRAIN,0.55,0.55,0.60,simulasi,faktual
+KEL_KARETTENGSIN,Karet Tengsin,Kelurahan,KEC_TANAHABANG,SGI_BKB,POS_KARET,0.65,0.60,0.65,simulasi,faktual
+KEL_KAPUKMUARA,Kapuk Muara,Kelurahan,KEC_PENJARINGAN,,,0.55,0.60,0.55,simulasi,faktual
+KEL_TELUKPUCUNG,Teluk Pucung,Kelurahan,KEC_BEKASIUTARA,SGI_BEKASI,,0.90,0.75,0.45,simulasi,faktual
+KEL_KALIBARU,Kali Baru,Kelurahan,KEC_MEDANSATRIA,SGI_BEKASI,,0.75,0.65,0.50,simulasi,faktual
+KEL_JATIRASA,Jatirasa,Kelurahan,KEC_JATIASIH,SGI_BEKASI,,0.90,0.70,0.50,simulasi,faktual

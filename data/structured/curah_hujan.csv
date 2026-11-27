@@ -1,0 +1,8 @@
+id_ukur,stasiun,wilayah,tanggal,curah_hujan_mm,status_data,sumber
+CH_0001,Halim Perdanakusuma,Jakarta Timur,2020-01-01,377,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0002,TMII,Jakarta Timur,2020-01-01,335,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0003,Kembangan,Jakarta Barat,2020-01-01,265,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0004,Pulo Gadung,Jakarta Timur,2020-01-01,260,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0005,Jatiasih,Kota Bekasi,2020-01-01,260,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0006,Cikeas,Kabupaten Bogor,2020-01-01,246,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-
+CH_0007,Tomang,Jakarta Barat,2020-01-01,226,faktual,https://www.mongabay.co.id/2020/01/03/bmkg-curah-hujan-

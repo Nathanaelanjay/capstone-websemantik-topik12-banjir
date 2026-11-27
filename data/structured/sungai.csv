@@ -1,0 +1,14 @@
+id_sungai,nama,das,bermuara_ke,catatan,status_data,sumber
+SGI_CILIWUNG,Sungai Ciliwung,DAS Ciliwung,,Hulu di kawasan Puncak/Bogor; dipantau Katulampa-Depok-Manggarai,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_BKB,Banjir Kanal Barat,DAS Ciliwung,,Kanal pengalih dari PA Manggarai; dipantau PA Karet,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_KRUKUT,Kali Krukut,DAS Krukut,SGI_BKB,Dipantau pos Krukut Hulu,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_PESANGGRAHAN,Kali Pesanggrahan,DAS Pesanggrahan,,Dipantau pos Pesanggrahan,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_ANGKE,Kali Angke,DAS Angke,,Dipantau pos Angke Hulu,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_SUNTER,Kali Sunter,DAS Sunter,,Dipantau pos Sunter Hulu,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_CIPINANG,Kali Cipinang,DAS Cipinang,,Dipantau pos Cipinang Hulu,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_CAKUNG_DRAIN,Cakung Drain,DAS Cakung,,Saluran pengendali banjir timur Jakarta,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_CENGKARENG_DRAIN,Cengkareng Drain,DAS Angke,,Saluran pengendali banjir barat Jakarta,faktual,https://kabar24.bisnis.com/read/20140121/247/198460/apa-artinya-katulampa-siaga-satu-ini-ulasannya
+SGI_APURAN,Kali Apuran,DAS Angke,,Luapannya merendam Jakarta Barat Jan 2025,faktual,https://www.metrotvnews.com/read/NG9CQWLq-hujan-lebat-di-jakarta-34-rt-masih-terendam-banjir
+SGI_BEKASI,Kali Bekasi,DAS Bekasi,,Terbentuk dari pertemuan Kali Cikeas dan Kali Cileungsi,faktual,https://www.nu.or.id/daerah/tim-nu-peduli-bantu-evakuasi-korban-banjir-bekasi-sMItf
+SGI_CIKEAS,Kali Cikeas,DAS Bekasi,SGI_BEKASI,Anak sungai hulu Kali Bekasi,faktual,https://www.nu.or.id/daerah/tim-nu-peduli-bantu-evakuasi-korban-banjir-bekasi-sMItf
+SGI_CILEUNGSI,Kali Cileungsi,DAS Bekasi,SGI_BEKASI,Anak sungai hulu Kali Bekasi,faktual,https://www.nu.or.id/daerah/tim-nu-peduli-bantu-evakuasi-korban-banjir-bekasi-sMItf

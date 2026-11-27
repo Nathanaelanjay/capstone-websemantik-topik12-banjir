@@ -1,0 +1,10 @@
+id_ruas,nama,id_kelurahan,elevasi_relatif,tergenang_oleh_kejadian,kedalaman_genangan_cm,status_data,sumber
+RJ_01,Jl. Jatinegara Barat,KEL_KAMPUNGMELAYU,rendah,,,simulasi,-
+RJ_02,Jl. Otto Iskandardinata,KEL_BIDARACINA,sedang,,,simulasi,-
+RJ_03,Jl. KH Abdullah Syafei,KEL_BUKITDURI,sedang,,,simulasi,-
+RJ_04,Jl. Daan Mogot (segmen Rawa Buaya),KEL_RAWABUAYA,rendah,KB_2026_01A_JKT,50,simulasi,-
+RJ_05,Jl. Kamal Raya,KEL_CENGKARENGBARAT,sedang,,,simulasi,-
+RJ_06,Jl. Perjuangan,KEL_TELUKPUCUNG,rendah,KB_2025_03_BKS,100,simulasi,-
+RJ_07,Jl. Sultan Agung,KEL_KALIBARU,sedang,,,simulasi,-
+RJ_08,Jl. Cakung Cilincing (Kel. Sukapura),,rendah,KB_2025_01_JKT,15,faktual,https://www.merahputih.com/post/read/24-rt-dan-1-ruas-jalan-di-jakarta-masih-banjir-ribuan-warga-mengungsi
+RJ_09,Jl. Rawa Indah (Kel. Pegangsaan Dua),,rendah,KB_2026_01A_JKT,,faktual,https://news.detik.com/berita/d-8321754/125-rt-dan-16-jalan-di-jakarta-masih-banjir-ketinggian-capai-1-2-meter

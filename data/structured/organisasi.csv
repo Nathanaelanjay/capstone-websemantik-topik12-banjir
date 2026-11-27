@@ -1,0 +1,7 @@
+id_org,nama,jenis,peran,status_data
+ORG_BNPB,Badan Nasional Penanggulangan Bencana (BNPB),LembagaPemerintah,Koordinasi nasional & rilis data korban/pengungsi,faktual
+ORG_BPBD_DKI,BPBD Provinsi DKI Jakarta,LembagaPemerintah,Rilis status pos pantau & data RT tergenang,faktual
+ORG_BPBD_BEKASI,BPBD Kota Bekasi,LembagaPemerintah,Data titik banjir Kota Bekasi,faktual
+ORG_BMKG,Badan Meteorologi Klimatologi dan Geofisika (BMKG),LembagaPemerintah,Data curah hujan & peringatan dini cuaca,faktual
+ORG_DINAS_SDA_DKI,Dinas Sumber Daya Air DKI Jakarta (d/h Dinas PU),LembagaPemerintah,Penetapan ambang siaga pintu air,faktual
+ORG_BBWS_CC,BBWS Ciliwung-Cisadane (Kementerian PU),LembagaPemerintah,Pengelola sungai & bendung lintas provinsi,faktual
